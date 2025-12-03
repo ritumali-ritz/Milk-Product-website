@@ -37,6 +37,9 @@ The website features **3D animations**, a clean UI, and dynamic store pages show
 ---
 
 ## 📦 Project Structure
+<p align="center">
+  <img src="assets/logo.png" alt="Project Logo" width="200">
+</p>
 
 
 /milk_milks_3d
