@@ -37,3 +37,31 @@ The website features **3D animations**, a clean UI, and dynamic store pages show
 ---
 
 ## 📦 Project Structure
+
+
+/milk_milks_3d
+│── index.html
+│── new store.html
+│── script.js
+│── style.css
+│── /assets
+│── server.js
+└── README.md
+
+
+---
+
+## ⚙️ How to Run
+
+### 1️⃣ Install dependencies  
+```bash
+npm install
+
+2️⃣ Start the backend server
+node server.js
+
+3️⃣ Open the website
+
+Open your browser and go to:
+
+http://localhost:3000
