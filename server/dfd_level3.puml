@@ -1,0 +1,119 @@
+@startuml Mali_Dairy_Store_DFD_Level3
+
+!define PROCESS (P,#87CEEB) 
+!define DATASTORE (D,#98FB98)
+!define EXTERNAL (E,#FFA07A)
+
+skinparam componentStyle rectangle
+skinparam component {
+    BackgroundColor White
+    BorderColor Black
+    ArrowColor Black
+}
+
+' External Entities
+EXTERNAL "Customer" as customer
+EXTERNAL "Admin" as admin
+
+' Main Processes
+PROCESS "1.0\nUser Authentication" as auth {
+    component "1.1\nLogin" as login
+    component "1.2\nRegister" as register
+    component "1.3\nValidate\nCredentials" as validate
+}
+
+PROCESS "2.0\nProduct Management" as product {
+    component "2.1\nView Products" as viewProducts
+    component "2.2\nFilter by\nCategory" as filterProducts
+    component "2.3\nUpdate\nInventory" as updateInventory
+}
+
+PROCESS "3.0\nShopping Cart" as cart {
+    component "3.1\nAdd to Cart" as addCart
+    component "3.2\nUpdate\nQuantity" as updateCart
+    component "3.3\nRemove Item" as removeCart
+    component "3.4\nCalculate\nTotal" as calcTotal
+}
+
+PROCESS "4.0\nOrder Processing" as order {
+    component "4.1\nCollect\nDelivery Info" as deliveryInfo
+    component "4.2\nProcess\nPayment" as payment
+    component "4.3\nGenerate\nInvoice" as invoice
+    component "4.4\nOrder\nConfirmation" as confirm
+}
+
+PROCESS "5.0\nAdmin Dashboard" as admin_process {
+    component "5.1\nView Orders" as viewOrders
+    component "5.2\nManage\nProducts" as manageProducts
+    component "5.3\nTrack\nDeliveries" as trackDelivery
+}
+
+' Data Stores
+DATASTORE "D1\nUser Database" as userDB
+DATASTORE "D2\nProduct Database" as productDB
+DATASTORE "D3\nOrder Database" as orderDB
+DATASTORE "D4\nCart Session" as cartSession
+
+' Data Flows
+customer --> auth
+auth --> userDB
+customer --> product
+product --> productDB
+customer --> cart
+cart --> cartSession
+cart --> order
+order --> orderDB
+admin --> admin_process
+admin_process --> orderDB
+admin_process --> productDB
+
+' Detailed Data Flows
+login --> validate
+register --> validate
+validate --> userDB
+
+viewProducts --> filterProducts
+filterProducts --> productDB
+updateInventory --> productDB
+
+addCart --> cartSession
+updateCart --> cartSession
+removeCart --> cartSession
+calcTotal --> cartSession
+
+deliveryInfo --> payment
+payment --> invoice
+invoice --> confirm
+confirm --> orderDB
+
+viewOrders --> orderDB
+manageProducts --> productDB
+trackDelivery --> orderDB
+
+' Notes
+note right of auth
+  Handles user registration
+  and authentication
+end note
+
+note right of product
+  Manages product catalog
+  and inventory
+end note
+
+note right of cart
+  Manages shopping cart
+  and calculations
+end note
+
+note right of order
+  Handles order processing
+  and payment
+end note
+
+note right of admin_process
+  Manages admin functions
+  and monitoring
+end note
+
+@enduml 

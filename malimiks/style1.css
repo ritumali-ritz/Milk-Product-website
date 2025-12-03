@@ -1,0 +1,33 @@
+.menu-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+}
+.menu-icon {
+    font-size: 30px;
+    cursor: pointer;
+   
+    color: rgb(0, 0, 0);
+    padding: 8px;
+    border-radius: 5px;
+}
+.menu-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    background: #dfd7d7;
+    color: rgb(0, 0, 0);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    transform: translateX(-100%);
+}
+.menu-container:hover .menu-bar {
+    transform: translateX(0);
+}
+.menu-item {
+    padding: 15px;
+    border-bottom: 1px solid #555;
+    white-space: nowrap;
+}

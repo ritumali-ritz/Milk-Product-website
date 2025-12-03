@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mali milks</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+
+    <nav id="nav_top">
+        <img  id="logo" src="img/logo1.png" alt="">
+       <a href="store.html"> <button>Explore Store</button></a>
+       <div class="dairy-menu-wrapper">
+        <div class="dairy-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="dairy-dropdown">
+            <a href="index.html" class="dairy-dropdown-link">
+                <i class="fas fa-home dairy-dropdown-icon"></i>Home
+            </a>
+            <a href="store.html" class="dairy-dropdown-link">
+                <i class="fas fa-shopping-cart dairy-dropdown-icon"></i>Store
+            </a>
+            <div class="dairy-divider"></div>
+            <a href="#" class="dairy-dropdown-link" onclick="showDairyPopup('dairyContactPopup')">
+                <i class="fas fa-phone dairy-dropdown-icon"></i>Contact Us
+            </a>
+            <a href="#" class="dairy-dropdown-link" onclick="showDairyPopup('dairyAboutPopup')">
+                <i class="fas fa-info-circle dairy-dropdown-icon"></i>About Us
+            </a>
+            <a href="#" class="dairy-dropdown-link" onclick="showDairyPopup('dairyLocationPopup')">
+                <i class="fas fa-map-marker-alt dairy-dropdown-icon"></i>Location
+            </a>
+        </div>
+    </div>
+
+    <!-- Popups -->
+    <div class="dairy-popup" id="dairyContactPopup">
+        <span class="dairy-popup-close" onclick="closeDairyPopup('dairyContactPopup')">&times;</span>
+        <h2 class="dairy-popup-title">Contact Us</h2>
+        <p class="dairy-popup-text"><i class="fas fa-phone"></i> Phone: +91 1234567890</p>
+        <p class="dairy-popup-text"><i class="fas fa-envelope"></i> Email: info@malimilks.com</p>
+        <p class="dairy-popup-text"><i class="fas fa-clock"></i> Hours: 7:00 AM - 9:00 PM</p>
+    </div>
+
+    <div class="dairy-popup" id="dairyAboutPopup">
+        <span class="dairy-popup-close" onclick="closeDairyPopup('dairyAboutPopup')">&times;</span>
+        <h2 class="dairy-popup-title">About mali milks </h2>
+        <p class="dairy-popup-text">We are committed to providing the freshest and highest quality dairy products to our customers. With over 5 years of experience, we ensure that every product meets the highest standards of quality and taste.</p>
+    </div>
+
+    <div class="dairy-popup" id="dairyLocationPopup">
+        <span class="dairy-popup-close" onclick="closeDairyPopup('dairyLocationPopup')">&times;</span>
+        <h2 class="dairy-popup-title">Our Location</h2>
+        <p class="dairy-popup-text"><i class="fas fa-map-marker-alt"></i> Kumbhari tal jath dist sangli</p>
+        <p class="dairy-popup-text">Kumbhari, Maharashtra</p>
+        <p class="dairy-popup-text">India - 416403</p>
+    </div>
+
+    <div class="dairy-overlay" id="dairyOverlay" onclick="closeAllDairyPopups()"></div>
+
+    </nav>
+    
+<div id="main">
+    <img id="bottle" src="./img/bttl.png" alt="">
+
+    <div id="page1">
+        <h1>Creamy. Fresh. Healthy</h1>
+        
+    </div>
+
+    <div id="page2">
+            <div id="page2_part1">
+                <h3>unlimited release</h3>
+                <h1>Milks of India</h1>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Alias, 
+                    officia error? Totam unde nulla ea repudiandae, corporis optio recusandae 
+                    repellat asperiores minima voluptate soluta laboriosam debitis architecto 
+                    quaerat fugiat nostrum aliquam. Minima ratione sequi omnis ipsa beatae ab odio 
+                    id ad, voluptates fuga incidunt nisi.
+                </p>
+              <a href="store.html"> <button>Buy Now!</button></a> 
+            </div>
+            <div id="page2_part2">
+                <h3>ABV</h3>
+                <h5>MIlk by valume</h5>
+                <div id="box">
+                    <h2>6.2 <span>%</span></h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis mollitia corporis facere 
+                        ullam hic tempore unde quaerat quisquam
+                    </p>
+                </div>
+                <h3>IBU</h3>
+                <h5>Isn't Reservation Units</h5>
+                <div id="box">
+                    <h2>51 <span>.1</span></h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis mollitia corporis facere 
+                        ullam hic tempore unde quaerat quisquam 
+                    </p>
+                </div>
+                <div id="page2_part2_text1">
+                <h3>ABV</h3>
+                <h5>milk by valume</h5>
+                <div id="box">
+                    <h2>6.2 <span>%</span></h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis mollitia corporis facere 
+                        ullam hic tempore unde quaerat quisquam
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page3">
+        <h1>Milk Made Better</h1>
+        <div id="page3_text">
+            <div id="page3_text_part1">
+                <a href="">
+                    <img src="https://media.istockphoto.com/id/1324180846/photo/technologist-expert-taking-parameters-from-industrial-machine-in-a-milk-factory.jpg?s=612x612&w=0&k=20&c=e7WP7SSLsGjocHIxfvlddep3YWOnejKsdfSiQglvBok=" alt="">
+                </a>
+                <h5>Hear it from our beamonster jeremy marshall</h5>
+            </div>
+            <div id="page3_text_part2">
+                <h5>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Commodi officiis omnis fuga ipsum, molestias voluptates rem vitae perferendis, illo sit aliquid tenetur nisi.</h5>
+                <h2>STYLE</h2>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aspernatur est quaerat cumque veritatis, non nisi voluptatibus et veniam, excepturi illo neque! Quos, explicabo. Ad deserunt quos harum, ducimus explicabo doloribus.</p>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aspernatur est quaerat cumque veritatis, non nisi voluptatibus et veniam, excepturi illo neque! Quos, explicabo. Ad deserunt quos harum, ducimus explicabo doloribus.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="page4">
+        <div id="page4_color1">
+            <img id="page4_color_image1" src="img/Green-LSS.png" alt="">
+            <div id="page4_color_image1_text">
+                <h4>tropical</h4>
+                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quia harum accusamus placeat distinctio iusto exercitationem labore nulla atque temporibus beatae?</p>
+            </div>
+        </div>
+        <div id="page4_color2">
+            <img id="page4_color_image2" src="img/Green-LSS.png" alt="">
+            <div id="page4_color_image2_text">
+                <h4>pink</h4>
+                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quia harum accusamus placeat distinctio iusto exercitationem labore nulla atque temporibus beatae?</p>
+            </div>
+        </div>
+        <div id="page4_color3">
+            <img id="page4_color_image3" src="img/splat-black.png" alt="">
+            <div id="page4_color_image3_text">
+                <h4>caramel-malt</h4>
+                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quia harum accusamus placeat distinctio iusto exercitationem labore nulla atque temporibus beatae?</p>
+            </div>
+        </div>
+        <img src="./img/vecteezy_ai-generated-fresh-milk-splash-in-glass_35906778.png" alt="" id="page4_color_image4">
+
+
+    </div>
+
+    <div id="page5">
+        <h5>Availability</h5>
+        <h1>year round</h1>
+        <div id="page5_image_box">
+            <div class="page5_extraimage" id="page5_bottel">
+               <a href="store.html"> <img id="image11" src="img/milkfinal (3).png" alt=""></a>
+                <h4>On Top</h4>
+            </div>
+            <div id="page5_bottel">
+                <a href="store.html"></a><img id="image22" src="img/DAHI-removebg-preview.png" alt=""></a>
+                <!-- <h4>22 oz Bottles</h4> -->
+                <h6>PACK of 250 gm to as per need</h6>
+            </div>
+            <div id="page5_bottel">
+                <a href="store.html"><img id="image33" src="img/ipa.png" alt=""></a>
+                <!-- <h4>22 oz Bottles</h4> -->
+                <h6>Bottle formed 250ml to 2 l</h6>
+            </div>
+            <div id="page5_bottel">
+                <a href="store.html"></a><img id="image44" src="img/lassifinal.png" alt=""></a>
+                <h4> 100ml varies on flaovour</h4>
+                
+            </div>
+            <div id="page5_bottel">
+                <a href="store.html">  <img id="image55" src="img/image4.png" alt=""></a>
+                <h4>90gm onwards</h4>
+                
+            </div>
+        </div>
+
+    </div>
+
+    <div id="page6">
+        <div id="page6_part1">
+            <img src="./img/cold, smooth & tasty..png" alt="">
+        </div>
+        <div id="page6_part2">
+            <h5>Recipes</h5>
+            <h1>Milk Speaks. Bellies Grumble.</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maiores saepe, ex magnam temporibus repellendus nobis doloremque voluptates quis ad fugit rem similique, porro, neque voluptate numquam quae? Repudiandae, ratione!</p>
+       
+        </div>
+    </div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.2/gsap.min.js" integrity="sha512-gsEItzcNkWxfxHjr4BaEZAd9YuRWYjxnj7c/yukcZ0/nWehUb5TjJNyyv1ApCU2DFH/qgw+stFZHPOKnoQnIuQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.2/ScrollTrigger.min.js" integrity="sha512-ko44b+LlYXwGZI6Gey6Tgrhew9JEPdSE6m7FqDyGGPDW+dDOjsCElEtiUIRRtCXRNHwKheBCnHCQSMdUz/pgkw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://kit.fontawesome.com/b90a16c0c9.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+    <script src="menu.js"></script>
+</body>
+</html>

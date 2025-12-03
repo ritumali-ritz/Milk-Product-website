@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Dairy Store</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: #fff;
+            padding: 0.5rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 110px;
+            border-radius: 50%;
+            height: 120px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            color: #1565c0;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #1565c0;
+        }
+
+        /* Active link style */
+        .nav-links a.active {
+            color: #1565c0;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 3rem 5%;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1550583724-b2692b85b150?ixlib=rb-1.2.1') center/cover;
+            color: white;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Category Sections */
+        .category-section {
+            padding-top: 80px; /* Height of navbar + extra space */
+            margin-top: -80px; /* Offset for anchor links */
+            padding: 6rem 5% 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            color: #1565c0;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: #1565c0;
+            margin: 10px auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* Image hover effect */
+        .product-card:hover .product-image {
+            transform: scale(1.65);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Add image container to handle overflow */
+        .image-container {
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            color: #333;
+            margin: 0.5rem 0;
+        }
+
+        .product-price {
+            color: #1565c0;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .add-to-cart {
+            background: #1565c0;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #0d47a1;
+        }
+
+        /* Cart Popup */
+        .cart-popup {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s;
+            z-index: 1001;
+            padding: 2rem;
+        }
+
+        .cart-popup.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .nav-links a {
+                margin-left: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .cart-popup {
+                width: 100%;
+                right: -100%;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        /* Notification Styles */
+        .notification-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .notification {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: slideIn 0.3s ease-out;
+            margin-bottom: 10px;
+        }
+
+        .notification-image {
+            width: 50px;
+            height: 50px;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .notification-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification h4 {
+            margin: 0;
+            color: #333;
+        }
+
+        .notification p {
+            margin: 5px 0 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Payment Modal Styles */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .payment-content {
+            position: relative;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+
+        .form-section h3 {
+            margin-bottom: 1rem;
+            color: #1565c0;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .payment-option img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        .payment-option:hover {
+            border-color: #1565c0;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .payment-button {
+            width: 100%;
+            padding: 1rem;
+            background: #1565c0;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .payment-button:hover {
+            background: #0d47a1;
+        }
+
+        /* Success Modal Styles */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+        }
+
+        .success-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #4CAF50;
+            border-radius: 50%;
+            color: white;
+            font-size: 40px;
+            line-height: 80px;
+            margin: 0 auto 20px;
+        }
+
+        .success-button {
+            background: #1565c0;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        .success-button:hover {
+            background: #0d47a1;
+        }
+
+        .invoice-container {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+        }
+
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .invoice-items {
+            margin: 20px 0;
+        }
+
+        .invoice-total {
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+        }
+
+        #buttermilk-lassi .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        #buttermilk-lassi .product-card {
+            background: linear-gradient(to bottom, #ffffff, #f8f8f8);
+            transition: transform 0.3s, box-shadow 0.3s;
+            padding: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            #buttermilk-lassi .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* First section needs extra top padding due to fixed navbar */
+        #milk {
+            padding-top: 8rem;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Enable smooth scrolling */
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                <img src="img/logo1.png" alt="श्री Dairy Logo">
+               
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#milk" onclick="scrollToSection('milk')">Milk</a>
+                <a href="#curd" onclick="scrollToSection('curd')">Curd & Paneer</a>
+                <a href="#ghee" onclick="scrollToSection('ghee')">Ghee</a>
+                <a href="#buttermilk-lassi" onclick="scrollToSection('buttermilk-lassi')">Buttermilk & Lassi</a>
+                <a href="#" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Add this notification container after the navbar -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Milk Section -->
+    <section id="milk" class="category-section">
+        <h2 class="section-title">Fresh Milk Products</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="img/milkfinal (1).png" alt="Full Cream Milk" class="product-image">
+                </div>
+                <h3 class="product-title">Full Cream Milk</h3>
+                <p class="product-price">₹60/litre</p>
+                <button class="add-to-cart" onclick="addToCart(1)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="img/milkfinal (2).png" alt="Toned Milk" class="product-image">
+                </div>
+                <h3 class="product-title">Toned Milk</h3>
+                <p class="product-price">₹50/litre</p>
+                <button class="add-to-cart" onclick="addToCart(2)">Add to Cart</button>
+            </div>
+            <!-- Add more milk products -->
+        </div>
+    </section>
+
+    <!-- Curd & Paneer Section -->
+    <section id="curd" class="category-section">
+        <h2 class="section-title">Curd & Paneer</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="img/DAHI-removebg-preview.png" alt="Fresh Curd" class="product-image">
+                </div>
+                <h3 class="product-title">Fresh Curd</h3>
+                <p class="product-price">₹40/400g</p>
+                <button class="add-to-cart" onclick="addToCart(3)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="img/pannerfinal.png" alt="Fresh Paneer" class="product-image">
+                </div>
+                <h3 class="product-title">Fresh Paneer</h3>
+                <p class="product-price">₹320/kg</p>
+                <button class="add-to-cart" onclick="addToCart(4)">Add to Cart</button>
+            </div>
+            <!-- Add more curd & paneer products -->
+        </div>
+    </section>
+
+    <!-- Ghee Section -->
+    <section id="ghee" class="category-section">
+        <h2 class="section-title">Pure Ghee</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="img/Ghee (2).png" alt="Desi Ghee" class="product-image">
+                </div>
+                <h3 class="product-title">Desi Ghee</h3>
+                <p class="product-price">₹699/litre</p>
+                <button class="add-to-cart" onclick="addToCart(5)">Add to Cart</button>
+            </div>
+            <!-- Add more ghee products -->
+        </div>
+    </section>
+
+    <!-- Buttermilk & Lassi Section -->
+    <section id="buttermilk-lassi" class="category-section">
+        <h2 class="section-title">Buttermilk & Lassi</h2>
+        <div class="product-grid">
+            <!-- Buttermilk Product -->
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="img/buttermolfinla.png "alt="Fresh Buttermilk" class="product-image">
+                </div>
+                <h3 class="product-title">Fresh Buttermilk</h3>
+                <p class="product-description">Traditional spiced buttermilk</p>
+                <p class="product-price">₹25/litre</p>
+                <button class="add-to-cart" onclick="addToCart(6)">Add to Cart</button>
+            </div>
+
+            <!-- Lassi Product -->
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="img/lassifinal.png" alt="Sweet Lassi" class="product-image">
+                </div>
+                <h3 class="product-title">Sweet Lassi</h3>
+                <p class="product-description">Creamy sweet lassi</p>
+                <p class="product-price">₹40/glass</p>
+                <button class="add-to-cart" onclick="addToCart(7)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add this hidden invoice template -->
+    <div id="invoiceTemplate" style="display: none;">
+        <div class="invoice-container">
+            <div class="invoice-header">
+                <h1>mali Dairy</h1>
+                <p>Invoice #: <span id="invoiceNumber"></span></p>
+                <p>Date: <span id="invoiceDate"></span></p>
+            </div>
+            <div class="invoice-items" id="invoiceItems">
+                <!-- Items will be inserted here -->
+            </div>
+            <div class="invoice-total">
+                <p>Subtotal: ₹<span id="invoiceSubtotal"></span></p>
+                <p>GST (18%): ₹<span id="invoiceGst"></span></p>
+                <p>Total: ₹<span id="invoiceTotal"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Popup -->
+    <div class="cart-popup" id="cartPopup">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span onclick="toggleCart()" style="cursor: pointer;">×</span>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-total">
+            <h3>Total: ₹<span id="cartTotal">0</span></h3>
+            <button class="add-to-cart" onclick="showPaymentModal()">Proceed to Payment</button>
+        </div>
+    </div>
+
+    <!-- Add this payment modal before closing body tag -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-content">
+            <span class="close-payment" onclick="closePaymentModal()">&times;</span>
+            <h2>Delivery & Payment Details</h2>
+            <form id="paymentForm" onsubmit="processPayment(event)">
+                <!-- Delivery Address Section -->
+                <div class="form-section">
+                    <h3>Delivery Address</h3>
+                    <div class="form-group">
+                        <label>Full Name*</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number*</label>
+                        <input type="tel" id="phoneNumber" pattern="[0-9]{10}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email*</label>
+                        <input type="email" id="customerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Street Address*</label>
+                        <input type="text" id="streetAddress" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City*</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label>PIN Code*</label>
+                            <input type="text" id="pinCode" pattern="[0-9]{6}" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Method Section -->
+                <div class="form-section">
+                    <h3>Payment Method</h3>
+                    <div class="payment-methods">
+                        <div class="payment-option">
+                            <input type="radio" id="upi" name="paymentMethod" value="upi" required>
+                            <label for="upi">UPI</label>
+                            <img src="https://i.postimg.cc/QCXjp4hP/upi-icon.jpg" alt="UPI">
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" id="card" name="paymentMethod" value="card">
+                            <label for="card">Card</label>
+                            <img src="https://i.postimg.cc/65PLj0qS/card-icon.jpg" alt="Card">
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" id="cod" name="paymentMethod" value="cod">
+                            <label for="cod">Cash on Delivery</label>
+                            <img src="https://i.postimg.cc/XJB8nB1h/cod-icon.jpg" alt="COD">
+                        </div>
+                    </div>
+
+                    <!-- Card Payment Fields (shown only when card is selected) -->
+                    <div id="cardFields" style="display: none;">
+                <div class="form-group">
+                    <label>Card Number</label>
+                            <input type="text" id="cardNumber" pattern="[0-9]{16}" placeholder="1234 5678 9012 3456">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                                <input type="text" id="expiryDate" placeholder="MM/YY">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                                <input type="text" id="cvv" pattern="[0-9]{3}" placeholder="123">
+                    </div>
+                </div>
+                    </div>
+
+                    <!-- UPI Field (shown only when UPI is selected) -->
+                    <div id="upiField" style="display: none;">
+                        <div class="form-group">
+                            <label>UPI ID</label>
+                            <input type="text" id="upiId" placeholder="yourname@upi">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="payment-button">Pay ₹<span id="paymentAmount">0</span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add success modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h2>Payment Successful!</h2>
+            <p>Thank you for shopping with श्री Dairy</p>
+            <p>Your invoice has been sent to: ritmac700@gmail.com</p>
+            <button onclick="downloadInvoice()" class="success-button">Download Invoice</button>
+            <button onclick="closeSuccessModal()" class="success-button">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        const products = {
+            1: { 
+                id: 1, 
+                name: "Full Cream Milk", 
+                price: 60,
+                image: "img/milkfinal (1).png"
+            },
+            2: { 
+                id: 2, 
+                name: "Toned Milk", 
+                price: 50,
+                image: "img/milkfinal (2).png"
+            },
+            3: { 
+                id: 3, 
+                name: "Fresh Curd", 
+                price: 40,
+                image: "img/DAHI-removebg-preview.png"
+            },
+            4: { 
+                id: 4, 
+                name: "Fresh Paneer", 
+                price: 320,
+                image: "img/pannerfinal.png"
+            },
+            5: { 
+                id: 5, 
+                name: "Desi Ghee", 
+                price: 699,
+                image: "img/Ghee (2).png"
+            },
+            6: { 
+                id: 6, 
+                name: "Fresh Buttermilk", 
+                price: 25,
+                image: "img/buttermolfinla.png"
+            },
+            7: { 
+                id: 7, 
+                name: "Sweet Lassi", 
+                price: 40,
+                    image: "img/lassifinal.png"
+            }
+        };
+
+        function toggleCart() {
+            document.getElementById('cartPopup').classList.toggle('active');
+        }
+
+        function addToCart(productId) {
+            const product = products[productId];
+            cart.push(product);
+            updateCart();
+            showNotification(product);
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            cartCount.textContent = cart.length;
+            cartItems.innerHTML = '';
+            
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                cartItems.innerHTML += `
+                    <div style="display: flex; justify-content: space-between; margin: 10px 0; padding: 10px; border-bottom: 1px solid #eee;">
+                        <span>${item.name}</span>
+                        <span>₹${item.price}</span>
+                        <button onclick="removeFromCart(${index})" style="color: red; border: none; background: none; cursor: pointer;">×</button>
+                    </div>
+                `;
+            });
+            
+            cartTotal.textContent = total;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function showNotification(product) {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <div class="notification-image">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="notification-content">
+                    <h4>${product.name}</h4>
+                    <p>Added to cart - ₹${product.price}</p>
+                </div>
+            `;
+            container.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out forwards';
+                setTimeout(() => {
+                    container.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        function showPaymentModal() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('paymentAmount').textContent = total.toFixed(2);
+            document.getElementById('paymentModal').style.display = 'block';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        // Handle payment method selection
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.getElementById('cardFields').style.display = 
+                    this.value === 'card' ? 'block' : 'none';
+                document.getElementById('upiField').style.display = 
+                    this.value === 'upi' ? 'block' : 'none';
+            });
+        });
+
+        // Process payment and generate invoice
+        async function processPayment(event) {
+            event.preventDefault();
+            
+            // Collect form data
+            const formData = {
+                customerName: document.getElementById('customerName').value,
+                phoneNumber: document.getElementById('phoneNumber').value,
+                email: document.getElementById('customerEmail').value,
+                address: {
+                    street: document.getElementById('streetAddress').value,
+                    city: document.getElementById('city').value,
+                    pinCode: document.getElementById('pinCode').value
+                },
+                paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value,
+                items: cart,
+                total: cart.reduce((sum, item) => sum + item.price, 0)
+            };
+
+            // Send order details to email
+            try {
+                await sendOrderEmail(formData);
+                closePaymentModal();
+                generateAndShowInvoice(formData);
+            } catch (error) {
+                alert('Error processing order. Please try again.');
+            }
+        }
+
+        // Send order email
+        async function sendOrderEmail(orderData) {
+            // In a real application, this would be an API call to your backend
+            // For demonstration, we'll log to console
+            console.log('Sending order details to macritmac700@gmail.com:', orderData);
+            
+            // Simulate API call
+            return new Promise(resolve => setTimeout(resolve, 1000));
+        }
+
+        // Update invoice generation to include delivery address
+        function generateAndShowInvoice(orderData) {
+            const invoiceNumber = 'INV-' + Date.now();
+            const date = new Date().toLocaleDateString();
+            const subtotal = orderData.total;
+            const gst = subtotal * 0.18;
+            const total = subtotal + gst;
+
+            currentInvoice = {
+                number: invoiceNumber,
+                date: date,
+                customer: orderData.customerName,
+                phone: orderData.phoneNumber,
+                email: orderData.email,
+                address: orderData.address,
+                items: orderData.items,
+                subtotal: subtotal,
+                gst: gst,
+                total: total,
+                paymentMethod: orderData.paymentMethod
+            };
+
+            // Show success modal
+            document.getElementById('successModal').style.display = 'block';
+        }
+
+        // Update PDF generation to include delivery address
+        function downloadInvoice() {
+            if (!currentInvoice) return;
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Add content to PDF
+            doc.setFontSize(20);
+            doc.text('श्री Dairy', 105, 20, { align: 'center' });
+            
+            doc.setFontSize(12);
+            doc.text(`Invoice #: ${currentInvoice.number}`, 20, 40);
+            doc.text(`Date: ${currentInvoice.date}`, 20, 50);
+
+            // Add customer details
+            doc.text('Delivery Address:', 20, 70);
+            doc.setFontSize(10);
+            doc.text(`${currentInvoice.customer}`, 20, 80);
+            doc.text(`${currentInvoice.phone}`, 20, 85);
+            doc.text(`${currentInvoice.address.street}`, 20, 90);
+            doc.text(`${currentInvoice.address.city} - ${currentInvoice.address.pinCode}`, 20, 95);
+
+            // Add items
+            let y = 115;
+            currentInvoice.items.forEach(item => {
+                doc.text(`${item.name} - ₹${item.price}`, 20, y);
+                y += 10;
+            });
+
+            // Add totals
+            y += 10;
+            doc.text(`Subtotal: ₹${currentInvoice.subtotal.toFixed(2)}`, 20, y);
+            doc.text(`GST (18%): ₹${currentInvoice.gst.toFixed(2)}`, 20, y + 10);
+            doc.text(`Total: ₹${currentInvoice.total.toFixed(2)}`, 20, y + 20);
+            doc.text(`Payment Method: ${currentInvoice.paymentMethod.toUpperCase()}`, 20, y + 30);
+
+            // Save PDF
+            doc.save(`invoice-${currentInvoice.number}.pdf`);
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+            window.location.href = '/store.html'; // Redirect to store page
+        }
+
+        // Add animation for notification removal
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        let currentInvoice = null;
+
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                const sectionTop = section.offsetTop - navbarHeight;
+                window.scrollTo({
+                    top: sectionTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Highlight active section in navbar
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.category-section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+
+            function highlightNavLink() {
+                const scrollPosition = window.scrollY;
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    const sectionBottom = sectionTop + section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').includes(sectionId)) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+
+            // Add scroll event listener
+            window.addEventListener('scroll', highlightNavLink);
+            
+            // Initial highlight check
+            highlightNavLink();
+        });
+
+        // Prevent default anchor click behavior
+        document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('href').substring(1);
+                if (sectionId) {
+                    scrollToSection(sectionId);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

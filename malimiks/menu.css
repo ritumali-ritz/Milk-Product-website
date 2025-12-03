@@ -1,0 +1,130 @@
+.dairy-menu-wrapper {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.dairy-menu-btn {
+    font-size: 28px;
+    color: #1565c0;
+    cursor: pointer;
+    padding: 10px;
+    background: white;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.dairy-menu-btn:hover {
+    color: #0d47a1;
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.dairy-dropdown {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: white;
+    min-width: 220px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    padding: 0.5rem 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.dairy-menu-wrapper:hover .dairy-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dairy-dropdown-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.dairy-dropdown-link:hover {
+    background-color: #f5f5f5;
+    color: #1565c0;
+    padding-left: 25px;
+}
+
+.dairy-dropdown-icon {
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+    color: #1565c0;
+}
+
+.dairy-divider {
+    height: 1px;
+    background-color: #eee;
+    margin: 0.5rem 0;
+}
+
+.dairy-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    z-index: 1001;
+    max-width: 400px;
+    width: 90%;
+}
+
+.dairy-popup-title {
+    color: #1565c0;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.dairy-popup-text {
+    margin: 0.8rem 0;
+    color: #333;
+    line-height: 1.6;
+}
+
+.dairy-popup-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.3s;
+}
+
+.dairy-popup-close:hover {
+    color: #1565c0;
+}
+
+.dairy-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    backdrop-filter: blur(3px);
+}

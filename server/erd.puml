@@ -1,0 +1,62 @@
+@startuml Mali_Dairy_Store_ERD
+
+!define table(x) class x << (T,#FFAAAA) >>
+!define primary_key(x) <b>x</b>
+!define foreign_key(x) <i>x</i>
+
+skinparam class {
+    BackgroundColor White
+    ArrowColor #2688d4
+    BorderColor #2688d4
+}
+
+table(Orders) {
+    primary_key(orderNumber): String
+    orderDate: DateTime
+    totalAmount: Decimal
+    paymentMethod: String
+    status: String
+}
+
+table(Customers) {
+    primary_key(customerId): Integer
+    name: String
+    email: String
+    phoneNumber: String
+    createdAt: DateTime
+}
+
+table(Addresses) {
+    primary_key(addressId): Integer
+    foreign_key(customerId): Integer
+    street: String
+    city: String
+    pinCode: String
+}
+
+table(Products) {
+    primary_key(productId): Integer
+    name: String
+    description: String
+    price: Decimal
+    category: String
+    imageUrl: String
+}
+
+table(OrderItems) {
+    primary_key(orderItemId): Integer
+    foreign_key(orderNumber): String
+    foreign_key(productId): Integer
+    quantity: Integer
+    price: Decimal
+}
+
+Orders "1" -- "1" Customers : places >
+Customers "1" -- "*" Addresses : has >
+Orders "1" -- "*" OrderItems : contains >
+Products "1" -- "*" OrderItems : includes >
+
+note "Categories:\n* Milk\n* Curd & Paneer\n* Ghee\n* Buttermilk & Lassi" as N1
+N1 .. Products
+
+@enduml 

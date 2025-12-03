@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milk Products</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #00A8C6, #FFFFFF);
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar ul li a {
+            text-decoration: none;
+            color: rgb(25, 233, 25);
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 250px;
+            padding: 50px 20px;
+        }
+        .product {
+            text-align: center;
+            position: relative;
+            width: 320px;
+        }
+        .semicircle {
+            width: 320px;
+            height: 160px;
+            background-color: #00A8C6;
+            border-radius: 160px 160px 0 0;
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+        }
+        .product img {
+            width: 420px;
+            position: relative;
+            top: -40px;
+            z-index: 1;
+            transition: transform 0.9s ease-in-out;
+        }
+        .product img:hover {
+            transform: scale(2.1);
+        }
+        .product h3 {
+            font-size: 24px;
+            color: #002366;
+            margin-top: 30px;
+        }
+        .inf h1 {
+            font-size: 90px;
+            padding: 2px;
+        }
+        .navbar {
+           
+           padding: 15px 30px;
+           display: flex;
+           align-items: center;
+           justify-content: space-between;
+       }
+
+       .nav-links {
+           list-style: none;
+           display: flex;
+           gap: 30px;
+       }
+
+       .nav-links li {
+           position: relative;
+       }
+
+       .nav-links a {
+           color: white;
+           text-decoration: none;
+           font-size: 16px;
+           padding: 10px 15px;
+           display: block;
+       }
+
+       .nav-links a:hover {
+           opacity: 0.8;
+       }
+
+       /* Dropdown Styles */
+       .dropdown-menu {
+           position: absolute;
+           top: 100%;
+           left: 0;
+          
+           list-style: none;
+           padding: 10px 0;
+           min-width: 200px;
+           display: none;
+           box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+       }
+
+       .dropdown-menu li {
+           padding: 8px 20px;
+       }
+
+       .dropdown-menu a {
+           color: white;
+           text-decoration: none;
+           font-size: 14px;
+           display: block;
+       }
+
+       .dropdown-menu a:hover {
+           text-decoration: underline;
+       }
+
+       /* Show dropdown on hover */
+       .dropdown:hover .dropdown-menu {
+           display: block;
+       }
+       .navbar img{
+        height: 210px;
+        width: 210px;
+        border-radius: 40%;
+       }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <img src="./img/logo1.png" alt="">
+        <ul class="nav-links">
+            <li><a href="#">Shop Now</a></li>
+            <li class="dropdown">
+                <a href="#">About ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="#">An Overview</a></li>
+                    <li><a href="#">Chairman's Profile</a></li>
+                    <li><a href="#">Directors</a></li>
+              
+                </ul>
+            </li>
+           
+            <li class="dropdown">
+                <a href="#">Products ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="#milk">MILK</a></li>
+                    <li><a href="#Falv">Flsvoured Drimks</a></li>
+                    <li><a href="#prod">Products</a></li>
+                    <li><a href="#amb">Ambient</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="inf">
+    <h1 id="h1"> MILK </h1></div>
+    <div class="container">
+        
+        <div class="product" id="milk">
+            <div class="semicircle"></div>
+            <img src="./img/milkfinal (2).png" alt="Cow Milk">
+            <h3>Cow Milk</h3>
+        </div>
+        <div class="product">
+            <div class="semicircle"></div>
+            <img src="./img/milkfinal (3).png" alt="Toned Milk">
+            <h3>Toned Milk</h3>
+        </div>
+        
+       
+    </div>
+    <h1 id="h1"> FLAVOURED DRINKS
+         </h1></div>
+    <div class="container">
+        
+        <div class="product" id="Flav">
+            <div class="semicircle"></div>
+            <img src="./img/buttermolfinla.png" alt="Cow Milk">
+            <h3>BUTTER Milk</h3>
+        </div>
+        <div class="product">
+            <div class="semicircle"></div>
+            <img src="./img/lassifinal.png" alt="Toned Milk">
+            <h3>lasssi</h3>
+        </div>
+        
+    </div>
+    
+            
+           
+        </div>
+        <h1 id="h1"> PRODUCTS
+             </h1></div>
+        <div class="container">
+            
+            <div class="product" id="prod">
+                <div class="semicircle"></div>
+                <img src="./img/DAHI-removebg-preview.png" alt="Cow Milk">
+                <h3>DAHI</h3>
+            </div>
+            
+        </div>
+        <h1 id="h1">AMBIENT
+        </h1></div>
+   <div class="container">
+       
+       <div class="product" id="amb">
+           <div class="semicircle"></div>
+           <img src="./img/Ghee (2).png" alt="Cow Milk">
+           <h3>GHEE</h3>
+       </div>
+       
+   </div>
+</body>
+</html>

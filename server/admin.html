@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mali Dairy - Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .header {
+            background: #1565c0;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .orders-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .order-items {
+            margin: 15px 0;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .order-total {
+            text-align: right;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .customer-details {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+
+        .refresh-button {
+            background: #1565c0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .refresh-button:hover {
+            background: #0d47a1;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Mali Dairy - Admin Panel</h1>
+        <p>View and manage orders</p>
+    </div>
+
+    <div class="orders-container">
+        <button onclick="loadOrders()" class="refresh-button">Refresh Orders</button>
+        <div id="ordersList"></div>
+    </div>
+
+    <script>
+        // Load orders when page loads
+        window.onload = loadOrders;
+
+        async function loadOrders() {
+            try {
+                const response = await fetch('http://localhost:3000/orders');
+                const orders = await response.json();
+                
+                const ordersContainer = document.getElementById('ordersList');
+                ordersContainer.innerHTML = ''; // Clear existing orders
+
+                orders.reverse().forEach(order => {
+                    const orderCard = document.createElement('div');
+                    orderCard.className = 'order-card';
+                    
+                    orderCard.innerHTML = `
+                        <div class="order-header">
+                            <div>
+                                <h3>Order #${order.orderNumber}</h3>
+                                <p>Date: ${order.orderDate}</p>
+                            </div>
+                            <div>
+                                <p>Payment: ${order.paymentMethod.toUpperCase()}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="customer-details">
+                            <h4>Customer Details:</h4>
+                            <p>Name: ${order.customerName}</p>
+                            <p>Phone: ${order.phoneNumber}</p>
+                            <p>Email: ${order.email}</p>
+                            <p>Address: ${order.address.street}, ${order.address.city} - ${order.address.pinCode}</p>
+                        </div>
+
+                        <div class="order-items">
+                            <h4>Order Items:</h4>
+                            ${order.items.map(item => `
+                                <div class="order-item">
+                                    <span>${item.name}</span>
+                                    <span>₹${item.price}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="order-total">
+                            <p>Total Amount: ₹${order.total}</p>
+                        </div>
+                    `;
+
+                    ordersContainer.appendChild(orderCard);
+                });
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                alert('Error loading orders. Please try again.');
+            }
+        }
+    </script>
+</body>
+</html> 
